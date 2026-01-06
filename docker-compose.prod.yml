@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  keyvalue-app:
+    image: jsiqbal/keyvalue-unified:latest
+    ports:
+      - "5000:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PORT=8080
+    restart: unless-stopped
