@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Key-Value Store</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/styles.css">
 </head>
+
 <body>
     <!-- Login Page -->
     <div id="loginPage" class="page">
@@ -31,38 +33,107 @@
         <div class="dashboard-container">
             <header>
                 <h1>Key-Value Store Dashboard</h1>
-                <button id="logoutBtn" class="logout-btn">Logout</button>
+                <div class="user-controls">
+                    <span id="userGreeting"></span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
             </header>
-            
-            <div class="add-section">
-                <h3>Add New Key-Value Pair</h3>
-                <form id="addForm">
-                    <div class="form-row">
-                        <input type="text" id="newKey" placeholder="Key" required>
-                        <input type="text" id="newValue" placeholder="Value" required>
-                        <button type="submit">Add</button>
-                    </div>
-                </form>
-            </div>
 
-            <div class="table-section">
-                <h3>Stored Data</h3>
-                <table id="dataTable">
-                    <thead>
-                        <tr>
-                            <th>Key</th>
-                            <th>Value</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tableBody">
-                    </tbody>
-                </table>
-                <div id="noData" class="no-data hidden">No data available</div>
-            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-tab="kv">Key-Value Store</button>
+                <button class="nav-btn" data-tab="files">Files</button>
+                <button class="nav-btn" data-tab="images">Images</button>
+                <button class="nav-btn" data-tab="snippets">Snippets</button>
+            </nav>
+
+            <!-- Key-Value Store Section -->
+            <section id="kvSection" class="tab-content active">
+                <div class="add-section">
+                    <h3>Add New Key-Value Pair</h3>
+                    <form id="addForm">
+                        <div class="form-row">
+                            <input type="text" id="newKey" placeholder="Key" required>
+                            <input type="text" id="newValue" placeholder="Value" required>
+                            <button type="submit">Add</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-section">
+                    <h3>Stored Data</h3>
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Value</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                        </tbody>
+                    </table>
+                    <div id="noData" class="no-data hidden">No data available</div>
+                </div>
+            </section>
+
+            <!-- Files Section -->
+            <section id="filesSection" class="tab-content hidden">
+                <div class="add-section">
+                    <h3>Upload File</h3>
+                    <form id="uploadFileForm">
+                        <div class="form-row">
+                            <input type="file" id="fileInput" required>
+                            <button type="submit">Upload</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="list-section">
+                    <h3>Uploaded Files</h3>
+                    <ul id="fileList" class="item-list"></ul>
+                </div>
+            </section>
+
+            <!-- Images Section -->
+            <section id="imagesSection" class="tab-content hidden">
+                <div class="add-section">
+                    <h3>Upload Image</h3>
+                    <form id="uploadImageForm">
+                        <div class="form-row">
+                            <input type="file" id="imageInput" accept="image/*" required>
+                            <button type="submit">Upload</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="gallery-section">
+                    <h3>Image Gallery</h3>
+                    <div id="imageGallery" class="gallery-grid"></div>
+                </div>
+            </section>
+
+            <!-- Snippets Section -->
+            <section id="snippetsSection" class="tab-content hidden">
+                <div class="add-section">
+                    <h3>Add Code Snippet</h3>
+                    <form id="addSnippetForm">
+                        <div class="form-group">
+                            <input type="text" id="snippetTitle" placeholder="Snippet Title" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="snippetCode" placeholder="Paste your code here..." rows="5"
+                                required></textarea>
+                        </div>
+                        <button type="submit">save Snippet</button>
+                    </form>
+                </div>
+                <div class="list-section">
+                    <h3>Saved Snippets</h3>
+                    <div id="snippetList" class="snippet-list"></div>
+                </div>
+            </section>
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="/app.js"></script>
 </body>
+
 </html>
